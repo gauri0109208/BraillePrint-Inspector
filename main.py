@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from routes.inspection import router
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI(
     title="BraillePrint Inspector",
     description="Intelligent Braille Quality Checker using Image Processing and Computer Vision",
     version="1.0.0"
 )
-
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 # CORS Configuration
 app.add_middleware(
     CORSMiddleware,
@@ -29,3 +31,8 @@ def health_check():
         "status": "Healthy",
         "project": "BraillePrint Inspector"
     }
+app.include_router(
+    router,
+    prefix="/api/inspection",
+    tags=["Braille Inspection"]
+)
