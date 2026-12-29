@@ -68,7 +68,7 @@ def recognize_braille(blobs, expected_word=EXPECTED_WORD):
 
     if len(row_centers) != 3:
         print("Error: Could not identify three rows.")
-        return ""
+        return "", []
 
     # Group columns belonging to individual cells.
     x_groups = cluster_coordinates(
